@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-macos:
+    name: Build macOS (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            target: aarch64-apple-darwin
+          - runner: macos-13
+            target: x86_64-apple-darwin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build CLI companion binary
+        run: cargo build --release --manifest-path src-tauri/Cargo.toml --target ${{ matrix.target }} --bin zhihui-matrix-cli
+      - name: Build Tauri macOS Application & DMG
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "智绘矩阵 ${{ github.ref_name }}"
+          releaseBody: "请根据您的芯片架构下载对应的安装包（Apple Silicon 选 `aarch64`，Intel 选 `x64`）。"
+          releaseDraft: true
+          prerelease: false
+          args: --target ${{ matrix.target }}

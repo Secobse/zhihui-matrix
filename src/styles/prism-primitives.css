@@ -1,0 +1,225 @@
+
+/* ==========================================================================
+   Reusable Prism Expressive Primitives
+   ========================================================================== */
+
+body.prism-stage {
+  background-color: var(--prism-surface);
+  color: var(--prism-on-surface);
+  font-family: var(--prism-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.prism-tabular {
+  font-family: var(--prism-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.prism-bento-card {
+  background-color: var(--prism-surface-card);
+  border-radius: var(--prism-radius-card);
+  box-shadow: var(--prism-card-shadow);
+  transition:
+    box-shadow 220ms var(--prism-spring-smooth),
+    transform 220ms var(--prism-spring-smooth),
+    background-color 200ms ease;
+}
+
+.prism-tonal-block {
+  background-color: var(--prism-surface-block);
+  border-radius: var(--prism-radius-block);
+}
+
+.prism-icon-well {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--prism-radius-well);
+  background-color: var(--prism-surface-inset);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Tactile Spring Micro-Interaction */
+.prism-elastic-press {
+  transition:
+    transform 180ms var(--prism-spring-fast),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms var(--prism-spring-smooth),
+    opacity 180ms ease;
+  will-change: transform;
+}
+.prism-elastic-press:hover {
+  transform: translateY(-1px);
+}
+.prism-elastic-press:active {
+  transform: scale(0.972) translateY(0);
+}
+
+/* M3 Expressive Morphing Connected Button Group */
+.prism-connected-group {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+}
+.prism-seg {
+  position: relative;
+  border-radius: var(--prism-radius-segment);
+  background-color: var(--prism-surface-block);
+  color: var(--prism-on-surface-variant);
+  transition:
+    border-radius 240ms var(--prism-spring-smooth),
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 140ms var(--prism-spring-fast),
+    box-shadow 200ms ease;
+}
+.prism-seg:first-child {
+  border-top-left-radius: 19px;
+  border-bottom-left-radius: 19px;
+}
+.prism-seg:last-child {
+  border-top-right-radius: 19px;
+  border-bottom-right-radius: 19px;
+}
+.prism-seg[data-active="true"],
+.prism-seg[aria-pressed="true"] {
+  border-radius: 19px !important;
+  background-color: var(--prism-primary);
+  color: var(--prism-on-primary);
+  box-shadow: 0 2px 8px -2px rgba(var(--prism-primary-rgb), 0.36);
+}
+.prism-seg:active {
+  transform: scale(0.97);
+}
+
+/* Liquid Spring Toggle Switch */
+.prism-liquid-switch {
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+  border-radius: var(--prism-radius-full);
+  background-color: var(--prism-surface-inset);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 220ms var(--prism-spring-smooth);
+  flex-shrink: 0;
+}
+.prism-liquid-switch[aria-checked="true"] {
+  background-color: var(--prism-primary);
+}
+.prism-liquid-thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--prism-radius-full);
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 240ms var(--prism-spring-switch),
+    width 140ms ease,
+    background-color 180ms ease;
+}
+[data-theme="amber-dark"] .prism-liquid-switch[aria-checked="true"] .prism-liquid-thumb,
+[data-theme="deep-tide"] .prism-liquid-switch[aria-checked="true"] .prism-liquid-thumb,
+[data-theme="aurora-night"] .prism-liquid-switch[aria-checked="true"] .prism-liquid-thumb,
+[data-theme="alpine-dusk"] .prism-liquid-switch[aria-checked="true"] .prism-liquid-thumb,
+[data-theme="volcanic-basalt"] .prism-liquid-switch[aria-checked="true"] .prism-liquid-thumb,
+[data-theme="midnight-pine"] .prism-liquid-switch[aria-checked="true"] .prism-liquid-thumb,
+[data-theme="fern-hollow"] .prism-liquid-switch[aria-checked="true"] .prism-liquid-thumb {
+  background-color: var(--prism-on-primary);
+}
+.prism-liquid-switch[aria-checked="true"] .prism-liquid-thumb {
+  transform: translateX(20px);
+}
+.prism-liquid-switch:active .prism-liquid-thumb {
+  width: 22px;
+}
+.prism-liquid-switch[aria-checked="true"]:active .prism-liquid-thumb {
+  transform: translateX(16px);
+}
+
+/* Sliding Pill Tab Bar */
+.prism-sliding-pill-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--prism-radius-full);
+  background-color: var(--prism-surface-card);
+  box-shadow: var(--prism-card-shadow);
+}
+.prism-sliding-pill-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: var(--prism-radius-full);
+  background-color: var(--prism-primary);
+  transition:
+    transform 260ms var(--prism-spring-smooth),
+    width 260ms var(--prism-spring-smooth);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Table Scroll Continuity Bottom Fade */
+.prism-table-fade {
+  position: relative;
+}
+.prism-table-fade::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+  background: var(--prism-table-fade);
+  pointer-events: none;
+}
+
+/* Smooth Tonal Shimmer Utility (Anti-Spinner Loading State) */
+@keyframes prismTonalShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.prism-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--prism-skeleton-base) 20%,
+    var(--prism-skeleton-highlight) 50%,
+    var(--prism-skeleton-base) 80%
+  );
+  background-size: 200% 100%;
+  animation: prismTonalShimmer 1.65s ease-in-out infinite;
+}
+
+/* Staggered Surface Entrance */
+@keyframes prismSurfaceRise {
+  from { opacity: 0; transform: translateY(8px) scale(0.992); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.prism-stagger-1 { animation: prismSurfaceRise 340ms var(--prism-spring-smooth) 0ms both; }
+.prism-stagger-2 { animation: prismSurfaceRise 360ms var(--prism-spring-smooth) 45ms both; }
+.prism-stagger-3 { animation: prismSurfaceRise 380ms var(--prism-spring-smooth) 90ms both; }
+.prism-stagger-4 { animation: prismSurfaceRise 400ms var(--prism-spring-smooth) 135ms both; }
+
+/* Live Nominal Status Pulse */
+@keyframes prismStatusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--prism-success-rgb), 0.40); }
+  50%      { box-shadow: 0 0 0 5px rgba(var(--prism-success-rgb), 0); }
+}
+.prism-live-dot {
+  animation: prismStatusPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 100ms !important;
+  }
+}

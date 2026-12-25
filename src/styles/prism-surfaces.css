@@ -1,0 +1,338 @@
+/* Prism Expressive v4.1 — Borderless Four-Tier Surface Primitives & Navigation Bars */
+
+.vb-stage {
+  background-color: var(--prism-surface);
+}
+
+.vb-card,
+.vb-prism-card {
+  background-color: var(--prism-surface-card);
+  border: none;
+  border-radius: var(--prism-radius-card);
+  box-shadow: var(--prism-card-shadow);
+  transition:
+    background-color 200ms var(--ease-chrono),
+    box-shadow 220ms var(--ease-chrono),
+    transform 220ms var(--ease-chrono);
+}
+
+.vb-card-muted,
+.vb-prism-block {
+  background-color: var(--prism-surface-block);
+  border: none;
+  border-radius: var(--prism-radius-block);
+}
+
+.vb-prism-well {
+  background-color: var(--prism-surface-inset);
+  border: none;
+  border-radius: var(--prism-radius-well);
+}
+
+.vb-top-pill {
+  background-color: var(--prism-surface-card);
+  border: none;
+  border-radius: var(--prism-radius-full);
+  box-shadow: var(--prism-card-shadow);
+  color: var(--text-secondary);
+  transition:
+    transform 170ms var(--spring-fast),
+    background-color 180ms var(--ease-chrono),
+    color 180ms var(--ease-chrono),
+    box-shadow 200ms var(--ease-chrono);
+}
+.vb-top-pill:hover:not(:disabled) {
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+.vb-top-pill:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+.vb-metric-strip {
+  display: block;
+}
+.vb-metric-cell {
+  background-color: var(--prism-surface-card);
+  border: none;
+  border-radius: var(--prism-radius-card);
+  box-shadow: var(--prism-card-shadow);
+  padding: 1.05rem 1.2rem;
+  min-width: 0;
+  transition:
+    transform 180ms var(--spring-fast),
+    box-shadow 200ms var(--ease-chrono),
+    background-color 180ms var(--ease-chrono);
+}
+
+.vb-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Pure borderless tonal input: Level 2 block -> Level 1 card + soft ring on focus */
+.vb-input {
+  background-color: var(--prism-surface-block);
+  border: none;
+  border-radius: 14px;
+  color: var(--text-primary);
+  transition:
+    background-color 160ms var(--ease-chrono),
+    box-shadow 160ms var(--ease-chrono);
+}
+.vb-input::placeholder {
+  color: var(--text-faint);
+}
+.vb-input:focus {
+  background-color: var(--prism-surface-card);
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--prism-primary),
+    0 0 0 5px var(--prism-primary-container);
+}
+
+.vb-btn-secondary {
+  background-color: var(--prism-surface-block);
+  border: none;
+  border-radius: 9999px !important;
+  color: var(--text-secondary);
+  transition:
+    background-color 160ms var(--ease-chrono),
+    color 160ms var(--ease-chrono),
+    transform 160ms var(--spring-fast);
+}
+.vb-btn-secondary:hover:not(:disabled) {
+  background-color: var(--prism-surface-inset);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+.vb-btn-secondary:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+.vb-btn-primary {
+  background-color: var(--prism-primary);
+  border: none;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 12px -2px var(--accent-shadow);
+  color: var(--prism-on-primary);
+  transition:
+    filter 160ms var(--ease-chrono),
+    opacity 160ms var(--ease-chrono),
+    transform 160ms var(--spring-fast);
+}
+.vb-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.vb-btn-primary:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+.vb-btn-accent {
+  background-color: var(--prism-primary-container);
+  border: none;
+  border-radius: 9999px !important;
+  color: var(--prism-on-primary-container);
+  transition:
+    filter 160ms var(--ease-chrono),
+    background-color 160ms var(--ease-chrono),
+    transform 160ms var(--spring-fast);
+}
+.vb-btn-accent:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.vb-btn-accent:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
+}
+
+/* M3 Expressive Connected Segmented Controls */
+.vb-segmented,
+.vb-m3-group {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 3px;
+}
+.vb-segmented {
+  align-items: center;
+  padding: 3px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--prism-surface-block);
+}
+.vb-segment-btn,
+.vb-m3-seg {
+  position: relative;
+  border-radius: var(--prism-radius-segment);
+  background-color: var(--prism-surface-block);
+  color: var(--text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    border-radius 240ms var(--ease-chrono),
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 140ms var(--spring-fast),
+    box-shadow 200ms ease;
+}
+.vb-segment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.25rem 0.72rem;
+  font-size: 12px;
+}
+.vb-segment-btn:first-child {
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+}
+.vb-segment-btn:last-child {
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+}
+.vb-m3-seg:first-child {
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+.vb-m3-seg:last-child {
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+.vb-segment-btn:hover:not(:disabled):not([data-active="true"]),
+.vb-m3-seg:hover:not(:disabled):not([data-active="true"]) {
+  background-color: var(--prism-surface-inset);
+  color: var(--text-primary);
+}
+.vb-segment-btn:active:not(:disabled),
+.vb-m3-seg:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.vb-segment-btn[data-active="true"] {
+  border-radius: 9999px !important;
+  background-color: var(--prism-primary);
+  color: var(--prism-on-primary);
+  box-shadow: 0 2px 8px -2px var(--accent-shadow);
+}
+.vb-m3-seg[data-active="true"] {
+  border-radius: 18px !important;
+  background-color: var(--prism-primary);
+  color: var(--prism-on-primary);
+  box-shadow: 0 2px 10px -2px var(--accent-shadow);
+}
+
+/* Physical Sliding Pill Bar & Indicator */
+.vb-sliding-pills,
+.vb-tab-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 9999px;
+  background-color: var(--prism-surface-card);
+  border: none;
+  box-shadow: var(--prism-card-shadow);
+  scrollbar-width: none;
+}
+.vb-tab-bar::-webkit-scrollbar,
+.vb-sliding-pills::-webkit-scrollbar {
+  display: none;
+}
+.vb-sliding-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 9999px;
+  background-color: var(--prism-primary);
+  box-shadow: 0 2px 8px -2px var(--accent-shadow);
+  pointer-events: none;
+  z-index: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 260ms var(--ease-chrono),
+      width 260ms var(--ease-chrono),
+      opacity 160ms ease;
+  }
+}
+.vb-sliding-pill-btn,
+.vb-tab-btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 140ms var(--spring-fast);
+}
+.vb-tab-btn {
+  padding: 0.38rem 0.92rem;
+  font-size: 13px;
+  font-weight: 600;
+}
+.vb-sliding-pill-btn:hover:not([data-active="true"]),
+.vb-tab-btn:hover:not(:disabled):not([aria-selected="true"]):not([data-active="true"]) {
+  color: var(--text-primary);
+}
+.vb-sliding-pill-btn:active,
+.vb-tab-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.vb-sliding-pill-btn[data-active="true"],
+.vb-tab-btn:where([aria-selected="true"], [data-active="true"]) {
+  color: var(--prism-on-primary);
+}
+.vb-sliding-pills:not([data-has-indicator="true"]) .vb-sliding-pill-btn[data-active="true"],
+.vb-tab-bar:not([data-has-indicator="true"]) .vb-tab-btn:where([aria-selected="true"], [data-active="true"]) {
+  background-color: var(--prism-primary);
+  box-shadow: 0 2px 8px -2px var(--accent-shadow);
+}
+
+/* Prism Borderless Rounded Header Pill & Soft Tonal Data Table */
+.vb-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 2px;
+  font-size: 12px;
+}
+.vb-table th {
+  padding: 0.55rem 0.875rem;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--prism-surface-block);
+  border: none;
+  white-space: nowrap;
+}
+.vb-table th:first-child { border-radius: 12px 0 0 12px; }
+.vb-table th:last-child { border-radius: 0 12px 12px 0; }
+.vb-table td {
+  padding: 0.62rem 0.875rem;
+  border: none;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+.vb-table td:first-child { border-radius: 10px 0 0 10px; }
+.vb-table td:last-child { border-radius: 0 10px 10px 0; }
+.vb-table tbody tr:nth-child(even) td {
+  background-color: color-mix(in srgb, var(--prism-surface-block) 58%, transparent);
+}
+.vb-table tbody tr:hover td {
+  background-color: var(--prism-surface-block);
+}

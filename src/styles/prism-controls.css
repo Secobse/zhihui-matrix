@@ -1,0 +1,221 @@
+/* Prism Expressive v4.1 — Interactive Controls, Overlays & Zero-Spinner Motion */
+
+.vb-kbd {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0.12rem 0.42rem;
+  font-size: 11px;
+  font-weight: 600;
+  background-color: var(--prism-surface-inset);
+  color: var(--text-muted);
+}
+
+.vb-nav-active {
+  background-color: var(--prism-primary-container);
+  color: var(--prism-on-primary-container);
+  font-weight: 600;
+}
+.vb-nav-idle {
+  color: var(--text-secondary);
+}
+.vb-nav-idle:hover {
+  background-color: var(--prism-surface-block);
+  color: var(--text-primary);
+}
+
+.vb-elastic {
+  transition:
+    transform 170ms var(--spring-fast),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms var(--ease-chrono),
+    opacity 180ms ease;
+}
+.vb-elastic:hover:not(:disabled) { transform: translateY(-1px); }
+.vb-elastic:active:not(:disabled) { transform: scale(0.972) translateY(0); }
+
+/* Popovers & Dialogs */
+.vb-popover-panel[popover] {
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  color: var(--text-primary);
+}
+@supports (position-area: block-end) {
+  .vb-popover-panel[popover] {
+    inset: auto;
+    margin-block: 8px;
+    margin-inline: 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+  }
+  .vb-popover-panel[popover][data-align="start"] {
+    position-area: block-end span-inline-end;
+  }
+}
+@supports not (position-area: block-end) {
+  .vb-popover-panel[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    top: var(--vb-popover-top, 56px);
+    left: var(--vb-popover-left, auto);
+    right: var(--vb-popover-right, 16px);
+  }
+}
+
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop {
+  background-color: rgba(10, 14, 23, 0.48);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+input[type="checkbox"].vb-switch { accent-color: var(--prism-primary); margin: 0; cursor: pointer; }
+select.vb-select-native { -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none; }
+
+/* Proxy Scalloped 12-Petal FAB, Liquid Switch, Group Pills & Borderless Node Cards */
+.vb-scallop-fab {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px var(--fab-shadow));
+  transition: width 220ms var(--ease-chrono), height 220ms var(--ease-chrono), transform 420ms var(--spring-morph), filter 300ms ease;
+}
+@container (min-width: 57.5rem) {
+  .vb-scallop-fab {
+    width: 90px;
+    height: 90px;
+  }
+}
+.vb-scallop-fab:hover:not(:disabled) { transform: scale(1.045) rotate(8deg); }
+.vb-scallop-fab:active:not(:disabled) { transform: scale(0.94) rotate(0deg); }
+.vb-scallop-fab svg path {
+  transform-origin: 50px 50px;
+  transition: fill 280ms ease, transform 450ms var(--spring-morph);
+}
+
+.vb-liquid-switch {
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 9999px;
+  background-color: var(--prism-surface-inset);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 220ms var(--ease-chrono);
+}
+.vb-liquid-switch[aria-checked="true"] { background-color: var(--prism-primary); }
+.vb-liquid-thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 240ms var(--spring-switch), width 140ms ease, background-color 180ms ease;
+}
+.vb-liquid-switch[aria-checked="true"] .vb-liquid-thumb {
+  transform: translateX(20px);
+  background-color: var(--prism-on-primary);
+}
+.vb-liquid-switch:active:not(:disabled) .vb-liquid-thumb { width: 22px; }
+.vb-liquid-switch[aria-checked="true"]:active:not(:disabled) .vb-liquid-thumb { transform: translateX(16px); }
+
+.vb-stream-fade { position: relative; }
+.vb-stream-fade::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 20px;
+  background: var(--prism-table-fade);
+  pointer-events: none;
+}
+
+.vb-group-pill {
+  background-color: var(--prism-surface-block);
+  color: var(--text-secondary);
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--spring-fast);
+}
+.vb-group-pill:hover { background-color: var(--prism-surface-inset); color: var(--text-primary); }
+.vb-group-pill:active { transform: scale(0.97); }
+.vb-group-pill[data-active="true"] {
+  background-color: var(--prism-primary);
+  color: var(--prism-on-primary);
+  box-shadow: 0 2px 8px -2px var(--accent-shadow);
+}
+
+/* Pure borderless tonal node card (zero 1px gray border) */
+.vb-node-card {
+  background-color: var(--prism-surface-block);
+  border: none;
+  border-radius: var(--prism-radius-node);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms var(--spring-fast);
+}
+.vb-node-card:hover:not(:disabled) { background-color: var(--prism-surface-inset); transform: translateY(-1px); }
+.vb-node-card:active:not(:disabled) { transform: translateY(0) scale(0.985); }
+.vb-node-card[data-current="true"] {
+  background-color: var(--prism-primary-container);
+  box-shadow: inset 0 0 0 1.5px var(--accent-border);
+}
+
+/* Zero-Spinner Smooth Breath & Shimmer Indicator for Busy Icons/Capsules */
+@keyframes vb-prism-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.90); }
+}
+.prism-busy-pulse {
+  animation: vb-prism-breathe 1.3s ease-in-out infinite;
+}
+
+/* Motion Choreography */
+@keyframes vb-prism-rise {
+  from { opacity: 0; transform: translateY(7px) scale(0.994); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes vb-petal-spin {
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.035); }
+  to { transform: rotate(360deg) scale(1); }
+}
+@keyframes vb-live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--ok-border); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+@keyframes vb-fade-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes vb-drawer-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes vb-dialog-pop {
+  from { transform: translateY(6px) scale(0.985); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-stagger-1 { animation: vb-prism-rise 320ms var(--ease-chrono) 0ms both; }
+  .vb-stagger-2 { animation: vb-prism-rise 340ms var(--ease-chrono) 40ms both; }
+  .vb-stagger-3 { animation: vb-prism-rise 360ms var(--ease-chrono) 80ms both; }
+  .vb-stagger-4 { animation: vb-prism-rise 380ms var(--ease-chrono) 120ms both; }
+  .vb-petal-ambient { animation: vb-petal-spin 42s linear infinite; transform-origin: 50% 50%; transition: opacity 420ms ease; }
+  .vb-petal-ambient[data-paused="true"] { animation-play-state: paused; opacity: 0.05 !important; }
+  .vb-live-dot { animation: vb-live-pulse 2.4s ease-in-out infinite; }
+  .vb-fade-in { animation: vb-fade-in 180ms var(--ease-chrono) both; }
+  .vb-drawer[open] .vb-drawer-panel { animation: vb-drawer-in 260ms var(--ease-chrono) both; }
+  .vb-dialog-pop[open] > * { animation: vb-dialog-pop 220ms var(--ease-chrono) both; }
+}
+
+@media (forced-colors: active) {
+  .vb-card, .vb-prism-card, .vb-metric-cell, .vb-segmented, .vb-btn-primary, .vb-btn-secondary, .vb-btn-accent {
+    border: 1px solid CanvasText;
+  }
+  .vb-sliding-indicator { background-color: Highlight; }
+  .vb-nav-active, .vb-segment-btn[data-active="true"], .vb-m3-seg[data-active="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

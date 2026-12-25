@@ -1,0 +1,465 @@
+/**
+ * Prism Expressive Design System v4.1 — Unified Cross-Product CSS Tokens & Primitives
+ * Distilled from PulseDeck v3 (FlClash Prism UI) · Upgraded for 44 Universal Components & 14 Production Themes
+ *
+ * Built-in Production Themes (14 Total = 3 Baseline + 4 Tier-1 Zero-Collision Twins + 7 Tier-2 Calibrated Domain):
+ *   Baseline Trio (3):
+ *     - Default (:root / [data-theme="light"]): Cloud Mica Light (twin: amber-dark)
+ *     - [data-theme="amber-dark"]: Warm Obsidian / Amber Dark (Signature Dark, twin: light)
+ *     - [data-theme="graphite-dark"]: Graphite Engineering Dark (twin: light)
+ *   Tier 1 · Official Zero-Collision Twin Expansion (4):
+ *     - [data-theme="glacier-slate"] (Card 01 · 冰川岩板 · Light) <-> [data-theme="deep-tide"] (Card 06 · 深海暗潮 · Dark)
+ *     - [data-theme="lavender-meadow"] (Card 09 · 薰衣草甸 · Light) <-> [data-theme="aurora-night"] (Card 08 · 极光夜幕 · Dark)
+ *   Tier 2 · Calibrated Domain Expansion (7):
+ *     - [data-theme="birch-paper"] (Card 07 · 白桦原纸 · Light) <-> [data-theme="alpine-dusk"] (Card 12 · 高山暮色 · Dark)
+ *     - [data-theme="sahara-dune"] (Card 05 · 撒哈拉沙丘 · Light) <-> [data-theme="volcanic-basalt"] (Card 04 · 火山玄武岩 · Dark)
+ *     - [data-theme="monsoon-moss"] (Card 03 · 季风青苔 · Light) <-> [data-theme="midnight-pine"] (Card 02 · 午夜松林 · Dark) / [data-theme="fern-hollow"] (Card 10 · 蕨谷幽林 · Dark)
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  /* 1. Four-Tier Borderless Tonal Surface Ladder */
+  --prism-surface: #F2F4F8;         /* Level 0: Page stage & integrated sidebar rail */
+  --prism-surface-card: #FFFFFF;    /* Level 1: Floating Bento cards, drawers, modals, pill bars */
+  --prism-surface-block: #F3F6FA;   /* Level 2: Inner interactive blocks, table header pill, inputs */
+  --prism-surface-inset: #E7ECF3;   /* Level 3: Concentric icon wells, keycaps, progress tracks */
+
+  /* 2. Brand & Interactive Accents */
+  --prism-primary: #1A73E8;
+  --prism-primary-rgb: 26, 115, 232;
+  --prism-on-primary: #FFFFFF;
+  --prism-primary-container: #E8F1FD;
+  --prism-on-primary-container: #1557B0;
+  --prism-series-muted: #8AB4F8;
+
+  /* 3. Typography Hierarchy & Tonal Hairline (WCAG AA Calibrated) */
+  --prism-on-surface: #111827;
+  --prism-on-surface-variant: #4B5563;
+  --prism-on-surface-muted: #5A6577;
+  --prism-outline-variant: rgba(17, 24, 39, 0.08);
+
+  /* 4. Semantic Status & Neutral Info Tiers */
+  --prism-info: #0284C7;
+  --prism-info-rgb: 2, 132, 199;
+  --prism-on-info: #FFFFFF;
+  --prism-info-container: #E6F2FA;
+  --prism-on-info-container: #075985;
+
+  --prism-success: #0D9488;
+  --prism-success-rgb: 13, 148, 136;
+  --prism-on-success: #1D1D1D;
+  --prism-success-container: #E6F7F3;
+  --prism-on-success-container: #0B6E66;
+
+  --prism-warning: #D97706;
+  --prism-warning-rgb: 217, 119, 6;
+  --prism-on-warning: #2A2A2A;
+  --prism-warning-container: #FEF3C7;
+  --prism-on-warning-container: #9A4306;
+
+  --prism-error: #E11D48;
+  --prism-error-rgb: 225, 29, 72;
+  --prism-on-error: #FFFFFF;
+  --prism-error-container: #FFE4E6;
+  --prism-on-error-container: #BE123C;
+
+  /* Backward-compatible semantic danger aliases */
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+
+  /* 5. Smooth Tonal Shimmer Skeleton Tokens (Zero Spinners) */
+  --prism-skeleton-base: #EAEEF5;
+  --prism-skeleton-highlight: #F7F9FC;
+
+  /* 6. Optical Multi-Stop Elevation & Scroll Masks */
+  --prism-card-shadow:
+    0 0.5px 1px rgba(15, 23, 42, 0.035),
+    0 2px 6px rgba(15, 23, 42, 0.035),
+    0 12px 32px -6px rgba(15, 23, 42, 0.075);
+  --prism-table-fade: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.92));
+
+  /* 7. Optical Concentric Radii (R_inner = max(R_outer - Padding, 8px)) */
+  --prism-radius-segment: 8px;
+  --prism-radius-well: 10px;
+  --prism-radius-table-head: 12px;
+  --prism-radius-node: 16px;
+  --prism-radius-block: 18px;
+  --prism-radius-pill: 20px;
+  --prism-radius-card: 26px;
+  --prism-radius-full: 9999px;
+
+  /* 8. Baseline Spacing Scale (4px / 8px) */
+  --prism-space-xs: 4px;
+  --prism-space-sm: 8px;
+  --prism-space-md: 12px;
+  --prism-space-lg: 16px;
+  --prism-space-xl: 20px;
+  --prism-space-2xl: 24px;
+
+  /* 9. Universal Layering Z-Index Ladder */
+  --prism-z-dropdown: 40;
+  --prism-z-sticky: 50;
+  --prism-z-popover: 60;
+  --prism-z-drawer: 80;
+  --prism-z-modal: 90;
+  --prism-z-tooltip: 100;
+  --prism-z-toast: 110;
+
+  /* 10. Font Stacks */
+  --prism-font-sans: "Inter", "Noto Sans SC", "SF Pro Display", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --prism-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* 11. Physical Spring Curves & Durations */
+  --prism-spring-fast: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --prism-spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --prism-spring-morph: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --prism-spring-switch: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --prism-duration-state: 160ms;
+  --prism-duration-surface: 240ms;
+  --prism-duration-morph: 450ms;
+}
+
+/* Signature Warm Obsidian / Amber Dark Theme */
+[data-theme="amber-dark"] {
+  color-scheme: dark;
+  --prism-surface: #161311;
+  --prism-surface-card: #211C19;
+  --prism-surface-block: #2B2420;
+  --prism-surface-inset: #362D28;
+
+  --prism-primary: #F59E42;
+  --prism-primary-rgb: 245, 158, 66;
+  --prism-on-primary: #1C1208;
+  --prism-primary-container: #3D2A14;
+  --prism-on-primary-container: #FDE6C4;
+  --prism-series-muted: #A96E32;
+
+  --prism-on-surface: #F5EFEA;
+  --prism-on-surface-variant: #C4B9B0;
+  --prism-on-surface-muted: #A6998E;
+  --prism-outline-variant: rgba(245, 239, 234, 0.085);
+
+  --prism-info: #38BDF8;
+  --prism-info-rgb: 56, 189, 248;
+  --prism-on-info: #082030;
+  --prism-info-container: #182936;
+  --prism-on-info-container: #BAE6FD;
+
+  --prism-success: #34D399;
+  --prism-success-rgb: 52, 211, 153;
+  --prism-success-container: #133128;
+  --prism-on-success-container: #6EE7B7;
+
+  --prism-warning: #FBBF24;
+  --prism-warning-rgb: 251, 191, 36;
+  --prism-warning-container: #3B270C;
+  --prism-on-warning-container: #FDE68A;
+
+  --prism-error: #FB7185;
+  --prism-error-rgb: 251, 113, 133;
+  --prism-error-container: #3F1520;
+  --prism-on-error-container: #FECDD3;
+
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+
+  --prism-skeleton-base: #2B2420;
+  --prism-skeleton-highlight: #3A302B;
+
+  --prism-card-shadow:
+    inset 0 1px 0 rgba(255, 245, 235, 0.055),
+    0 1px 2px rgba(0, 0, 0, 0.48),
+    0 14px 32px -8px rgba(0, 0, 0, 0.58);
+  --prism-table-fade: linear-gradient(to bottom, rgba(33, 28, 25, 0), rgba(33, 28, 25, 0.94));
+}
+
+/* Neutral Graphite Engineering Dark Theme */
+[data-theme="graphite-dark"] {
+  color-scheme: dark;
+  --prism-surface: #13151A;
+  --prism-surface-card: #1C1F26;
+  --prism-surface-block: #252932;
+  --prism-surface-inset: #303541;
+
+  --prism-primary: #58A6FF;
+  --prism-primary-rgb: 88, 166, 255;
+  --prism-on-primary: #0B192C;
+  --prism-primary-container: #1E3A5F;
+  --prism-on-primary-container: #D2E3FC;
+  --prism-series-muted: #3870B8;
+
+  --prism-on-surface: #F3F6FC;
+  --prism-on-surface-variant: #B4BFCD;
+  --prism-on-surface-muted: #7D8CA3;
+  --prism-outline-variant: rgba(243, 246, 252, 0.085);
+
+  --prism-info: #38BDF8;
+  --prism-info-rgb: 56, 189, 248;
+  --prism-on-info: #082030;
+  --prism-info-container: #162B3D;
+  --prism-on-info-container: #BAE6FD;
+
+  --prism-success: #34D399;
+  --prism-success-rgb: 52, 211, 153;
+  --prism-success-container: #122E28;
+  --prism-on-success-container: #6EE7B7;
+
+  --prism-warning: #FBBF24;
+  --prism-warning-rgb: 251, 191, 36;
+  --prism-warning-container: #362812;
+  --prism-on-warning-container: #FDE68A;
+
+  --prism-error: #FB7185;
+  --prism-error-rgb: 251, 113, 133;
+  --prism-error-container: #3B1722;
+  --prism-on-error-container: #FECDD3;
+
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+
+  --prism-skeleton-base: #252932;
+  --prism-skeleton-highlight: #343A47;
+
+  --prism-card-shadow:
+    inset 0 1px 0 rgba(243, 246, 252, 0.055),
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 14px 32px -8px rgba(0, 0, 0, 0.55);
+  --prism-table-fade: linear-gradient(to bottom, rgba(28, 31, 38, 0), rgba(28, 31, 38, 0.94));
+}
+
+/* ==========================================================================
+   Tier 1 · Official Zero-Collision Twin Expansion (4 Themes)
+   Pair A: Glacier Slate (01 · Light) <-> Deep Tide (06 · Dark)
+   Pair B: Lavender Meadow (09 · Light) <-> Aurora Night (08 · Dark)
+   ========================================================================== */
+
+/* Card 01 · Glacier Slate (冰川岩板) · LIGHT UI · Twin: deep-tide (Score 92) */
+[data-theme="glacier-slate"] {
+  --bg: #F2F6F9;
+  --surface: #E1EAF0;
+  --accent: #1F6F8B;
+  --text: #142A36;
+
+  color-scheme: light;
+  --prism-surface: #ECF2F6;
+  --prism-surface-card: #FFFFFF;
+  --prism-surface-block: #F2F6F9;
+  --prism-surface-inset: #E1EAF0;
+  --prism-primary: #1F6F8B;
+  --prism-primary-rgb: 31, 111, 139;
+  --prism-on-primary: #FFFFFF;
+  --prism-primary-container: #DCEFF6;
+  --prism-on-primary-container: #0E485C;
+  --prism-series-muted: #7FB3C7;
+  --prism-on-surface: #142A36;
+  --prism-on-surface-variant: #425866;
+  --prism-on-surface-muted: #566C7A;
+  --prism-outline-variant: rgba(20, 42, 54, 0.08);
+  --prism-info: #0284C7;
+  --prism-info-rgb: 2, 132, 199;
+  --prism-on-info: #FFFFFF;
+  --prism-info-container: #E6F2FA;
+  --prism-on-info-container: #075985;
+  --prism-success: #0D9488;
+  --prism-success-rgb: 13, 148, 136;
+  --prism-on-success: #1D1D1D;
+  --prism-success-container: #E6F7F3;
+  --prism-on-success-container: #0B6E66;
+  --prism-warning: #D97706;
+  --prism-warning-rgb: 217, 119, 6;
+  --prism-on-warning: #2A2A2A;
+  --prism-warning-container: #FEF3C7;
+  --prism-on-warning-container: #9A4306;
+  --prism-error: #E11D48;
+  --prism-error-rgb: 225, 29, 72;
+  --prism-on-error: #FFFFFF;
+  --prism-error-container: #FFE4E6;
+  --prism-on-error-container: #BE123C;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #E4EDF3;
+  --prism-skeleton-highlight: #F7FAFC;
+  --prism-card-shadow: 0 0.5px 1px rgba(20, 42, 54, 0.035), 0 2px 6px rgba(20, 42, 54, 0.035), 0 12px 32px -6px rgba(20, 42, 54, 0.075);
+  --prism-table-fade: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.92));
+}
+
+/* Card 06 · Deep Tide (深海暗潮) · DARK UI · Twin: glacier-slate (Score 94) */
+[data-theme="deep-tide"] {
+  --bg: #0B1622;
+  --surface: #132434;
+  --accent: #4FB3D9;
+  --text: #E2EDF4;
+
+  color-scheme: dark;
+  --prism-surface: #0B1622;
+  --prism-surface-card: #132434;
+  --prism-surface-block: #1E2F3F;
+  --prism-surface-inset: #2A3B4A;
+  --prism-primary: #4FB3D9;
+  --prism-primary-rgb: 79, 179, 217;
+  --prism-on-primary: #03151D;
+  --prism-primary-container: #003749;
+  --prism-on-primary-container: #C1E7F7;
+  --prism-series-muted: #397B94;
+  --prism-on-surface: #E2EDF4;
+  --prism-on-surface-variant: #B0BCC8;
+  --prism-on-surface-muted: #8D98A3;
+  --prism-outline-variant: rgba(226, 237, 244, 0.085);
+  --prism-info: #38BDF8;
+  --prism-info-rgb: 56, 189, 248;
+  --prism-on-info: #082030;
+  --prism-info-container: #162B3D;
+  --prism-on-info-container: #BAE6FD;
+  --prism-success: #34D399;
+  --prism-success-rgb: 52, 211, 153;
+  --prism-on-success: #06281E;
+  --prism-success-container: #122E28;
+  --prism-on-success-container: #6EE7B7;
+  --prism-warning: #FBBF24;
+  --prism-warning-rgb: 251, 191, 36;
+  --prism-on-warning: #241704;
+  --prism-warning-container: #38270E;
+  --prism-on-warning-container: #FDE68A;
+  --prism-error: #FB7185;
+  --prism-error-rgb: 251, 113, 133;
+  --prism-on-error: #2C0912;
+  --prism-error-container: #3D1622;
+  --prism-on-error-container: #FECDD3;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #1E2F3F;
+  --prism-skeleton-highlight: #2F3F4E;
+  --prism-card-shadow: inset 0 1px 0 rgba(226, 237, 244, 0.055), 0 1px 2px rgba(0, 0, 0, 0.46), 0 14px 32px -8px rgba(0, 0, 0, 0.56);
+  --prism-table-fade: linear-gradient(to bottom, rgba(19, 36, 52, 0), rgba(19, 36, 52, 0.94));
+}
+
+/* Card 09 · Lavender Meadow (薰衣草甸) · LIGHT UI · Twin: aurora-night (Score 94) */
+[data-theme="lavender-meadow"] {
+  --bg: #F8F6FC;
+  --surface: #ECE7F6;
+  --accent: #6D4FC2;
+  --text: #241E33;
+
+  color-scheme: light;
+  --prism-surface: #F2EFF8;
+  --prism-surface-card: #FEFDFF;
+  --prism-surface-block: #F6F4FB;
+  --prism-surface-inset: #ECE7F6;
+  --prism-primary: #6D4FC2;
+  --prism-primary-rgb: 109, 79, 194;
+  --prism-on-primary: #FFFFFF;
+  --prism-primary-container: #EDEAFF;
+  --prism-on-primary-container: #4D3192;
+  --prism-series-muted: #ABA0E5;
+  --prism-on-surface: #241E33;
+  --prism-on-surface-variant: #565066;
+  --prism-on-surface-muted: #686377;
+  --prism-outline-variant: rgba(36, 30, 51, 0.08);
+  --prism-info: #0284C7;
+  --prism-info-rgb: 2, 132, 199;
+  --prism-on-info: #FFFFFF;
+  --prism-info-container: #E6F2FA;
+  --prism-on-info-container: #075985;
+  --prism-success: #0D9488;
+  --prism-success-rgb: 13, 148, 136;
+  --prism-on-success: #1D1D1D;
+  --prism-success-container: #E6F7F3;
+  --prism-on-success-container: #0B6E66;
+  --prism-warning: #D97706;
+  --prism-warning-rgb: 217, 119, 6;
+  --prism-on-warning: #2A2A2A;
+  --prism-warning-container: #FEF3C7;
+  --prism-on-warning-container: #9A4306;
+  --prism-error: #E11D48;
+  --prism-error-rgb: 225, 29, 72;
+  --prism-on-error: #FFFFFF;
+  --prism-error-container: #FFE4E6;
+  --prism-on-error-container: #BE123C;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #EDEAF4;
+  --prism-skeleton-highlight: #F9F8FB;
+  --prism-card-shadow: 0 0.5px 1px rgba(36, 30, 51, 0.035), 0 2px 6px rgba(36, 30, 51, 0.035), 0 12px 32px -6px rgba(36, 30, 51, 0.075);
+  --prism-table-fade: linear-gradient(to bottom, rgba(254, 253, 255, 0), rgba(254, 253, 255, 0.92));
+}
+
+/* Card 08 · Aurora Night (极光夜幕) · DARK UI · Twin: lavender-meadow (Score 93) */
+[data-theme="aurora-night"] {
+  --bg: #0D1020;
+  --surface: #171B31;
+  --accent: #A78BFA;
+  --text: #E8E9F5;
+
+  color-scheme: dark;
+  --prism-surface: #0D1020;
+  --prism-surface-card: #171B31;
+  --prism-surface-block: #20253E;
+  --prism-surface-inset: #2B304C;
+  --prism-primary: #A78BFA;
+  --prism-primary-rgb: 167, 139, 250;
+  --prism-on-primary: #0D1020;
+  --prism-primary-container: #31284D;
+  --prism-on-primary-container: #E7E2FF;
+  --prism-series-muted: #6F5DA7;
+  --prism-on-surface: #E8E9F5;
+  --prism-on-surface-variant: #B8BBCA;
+  --prism-on-surface-muted: #989CAB;
+  --prism-outline-variant: rgba(232, 233, 245, 0.085);
+  --prism-info: #38BDF8;
+  --prism-info-rgb: 56, 189, 248;
+  --prism-on-info: #082030;
+  --prism-info-container: #132D3C;
+  --prism-on-info-container: #BAE6FD;
+  --prism-success: #34D399;
+  --prism-success-rgb: 52, 211, 153;
+  --prism-on-success: #06261B;
+  --prism-success-container: #122E28;
+  --prism-on-success-container: #6EE7B7;
+  --prism-warning: #FBBF24;
+  --prism-warning-rgb: 251, 191, 36;
+  --prism-on-warning: #241803;
+  --prism-warning-container: #362812;
+  --prism-on-warning-container: #FDE68A;
+  --prism-error: #FB7185;
+  --prism-error-rgb: 251, 113, 133;
+  --prism-on-error: #280710;
+  --prism-error-container: #3B1722;
+  --prism-on-error-container: #FECDD3;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #20253E;
+  --prism-skeleton-highlight: #2F3550;
+  --prism-card-shadow: inset 0 1px 0 rgba(232, 233, 245, 0.055), 0 1px 2px rgba(0, 0, 0, 0.48), 0 14px 32px -8px rgba(0, 0, 0, 0.58);
+  --prism-table-fade: linear-gradient(to bottom, rgba(23, 27, 49, 0), rgba(23, 27, 49, 0.94));
+}
+
+/* ==========================================================================
+   Tier 2 · Calibrated Domain Expansion (7 Themes)
+   Pair C: Birch Paper (07 · Light) <-> Alpine Dusk (12 · Dark)
+   Pair D: Sahara Dune (05 · Light) <-> Volcanic Basalt (04 · Dark)
+   Pair E: Monsoon Moss (03 · Light) <-> Midnight Pine (02 · Dark) / Fern Hollow (10 · Dark)
+   ========================================================================== */
+

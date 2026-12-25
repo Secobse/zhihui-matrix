@@ -1,0 +1,172 @@
+/* ============================================================================
+   Prism Expressive v4.1 — Left Navigation Rail & Telemetry Capsule
+   Four-tier borderless tonal ladder:
+     Level 0 (--prism-surface)      -> Rail stage (zero vertical divider border)
+     Level 1 (--prism-surface-card) -> Floating bottom telemetry card & active keycap
+     Level 2 (--prism-surface-block)-> Nav pill hover & collapsed expand trigger
+     Level 3 (--prism-surface-inset)-> Hover shortcut keycap & passive mode badge
+   ============================================================================ */
+
+.prism-rail {
+  background-color: var(--prism-surface);
+  transition:
+    width 200ms var(--ease-chrono),
+    padding 200ms var(--ease-chrono),
+    background-color 180ms var(--ease-chrono);
+}
+
+.prism-brand-emblem {
+  background-color: var(--prism-primary);
+  color: var(--prism-on-primary);
+  box-shadow:
+    0 3px 10px -2px var(--accent-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    transform 180ms var(--spring-fast),
+    box-shadow 200ms var(--ease-chrono);
+}
+
+.prism-version-pill {
+  background-color: var(--prism-primary-container);
+  color: var(--prism-on-primary-container);
+}
+
+.prism-collapse-btn {
+  background-color: transparent;
+  color: var(--text-muted);
+  opacity: 0.72;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms var(--spring-fast);
+}
+.prism-rail:hover .prism-collapse-btn,
+.prism-collapse-btn:focus-visible {
+  opacity: 1;
+}
+.prism-collapse-btn:hover {
+  background-color: var(--prism-surface-inset);
+  color: var(--text-primary);
+  transform: translateY(-0.5px);
+}
+.prism-collapse-btn:active {
+  transform: scale(0.94);
+}
+
+.prism-expand-btn {
+  background-color: var(--prism-surface-block);
+  color: var(--text-secondary);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--spring-fast);
+}
+.prism-expand-btn:hover {
+  background-color: var(--prism-surface-inset);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+.prism-expand-btn:active {
+  transform: scale(0.95);
+}
+
+.prism-nav-pill {
+  background-color: transparent;
+  color: var(--text-secondary);
+  transition:
+    background-color 170ms ease,
+    color 170ms ease,
+    transform 170ms var(--spring-fast);
+}
+.prism-nav-pill:hover {
+  background-color: var(--prism-surface-block);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+.prism-nav-pill:active {
+  transform: scale(0.978) translateY(0);
+}
+.prism-nav-pill[data-active="true"] {
+  background-color: var(--prism-primary-container);
+  color: var(--prism-on-primary-container);
+}
+
+.prism-nav-icon {
+  color: var(--text-secondary);
+  transition: color 170ms ease;
+}
+.prism-nav-pill:hover .prism-nav-icon {
+  color: var(--text-primary);
+}
+.prism-nav-pill[data-active="true"] .prism-nav-icon {
+  color: var(--prism-primary);
+}
+
+.prism-nav-kbd {
+  background-color: transparent;
+  color: var(--text-faint);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+.prism-nav-pill:hover .prism-nav-kbd {
+  background-color: var(--prism-surface-inset);
+  color: var(--text-muted);
+}
+.prism-nav-pill[data-active="true"] .prism-nav-kbd {
+  background-color: var(--prism-surface-card);
+  color: var(--prism-on-primary-container);
+}
+
+.prism-alert-dot {
+  box-shadow: 0 0 0 2px var(--prism-surface);
+}
+
+.prism-telemetry-card {
+  background-color: var(--prism-surface-card);
+  border: none;
+  box-shadow: var(--prism-card-shadow);
+  transition:
+    background-color 180ms var(--ease-chrono),
+    box-shadow 200ms var(--ease-chrono),
+    transform 170ms var(--spring-fast);
+}
+button.prism-telemetry-card:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+button.prism-telemetry-card:active:not(:disabled) {
+  transform: scale(0.98) translateY(0);
+}
+button.prism-telemetry-card:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-rail,
+  .prism-brand-emblem,
+  .prism-collapse-btn,
+  .prism-expand-btn,
+  .prism-nav-pill,
+  .prism-nav-kbd,
+  .prism-telemetry-card {
+    transition-duration: 80ms;
+  }
+  .prism-nav-pill:hover,
+  .prism-expand-btn:hover,
+  .prism-collapse-btn:hover,
+  button.prism-telemetry-card:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .prism-telemetry-card {
+    border: 1px solid CanvasText;
+  }
+  .prism-nav-pill[data-active="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

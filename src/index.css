@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "./styles/prism-themes-core.css";
+@import "./styles/prism-themes-domain.css";
+@import "./styles/prism-primitives.css";
+@import "./styles/prism-surfaces.css";
+@import "./styles/prism-controls.css";
+@import "./styles/prism-sidebar.css";
+
+@theme {
+  --container-compact: 45rem;
+  --container-split: 53.75rem;
+  --container-bento: 57.5rem;
+}
+
+/* ============================================================================
+   智绘矩阵 — Prism Expressive Design System v4.1 Dynamic Semantic Bridge
+   Bridges all 14 official Stitch production themes ([data-theme="<slug>"])
+   into zero-border four-tier tonal tokens and semantic status tokens.
+   ============================================================================ */
+
+:root,
+html[data-theme] {
+  --ease-chrono: var(--prism-spring-smooth);
+  --spring-fast: var(--prism-spring-fast);
+  --spring-morph: var(--prism-spring-morph);
+  --spring-switch: var(--prism-spring-switch);
+
+  --bg-stage: var(--prism-surface);
+  --prism-card: var(--prism-surface-card);
+  --prism-block: var(--prism-surface-block);
+  --prism-inset: var(--prism-surface-inset);
+
+  --bg-canvas: var(--prism-surface);
+  --bg-canvas-end: var(--prism-surface);
+  --bg-sidebar: var(--prism-surface);
+  --bg-header: color-mix(in srgb, var(--prism-surface) 92%, transparent);
+  --bg-surface: var(--prism-surface-card);
+  --bg-surface-solid: var(--prism-surface-card);
+  --bg-elevated: var(--prism-surface-block);
+  --bg-surface-muted: var(--prism-surface-block);
+  --bg-surface-hover: var(--prism-surface-inset);
+  --bg-input: var(--prism-surface-block);
+  --bg-code: var(--prism-surface-block);
+  --bg-pill: var(--prism-surface-inset);
+
+  --border-main: var(--prism-outline-variant);
+  --border-subtle: color-mix(in srgb, var(--prism-outline-variant) 65%, transparent);
+  --border-strong: color-mix(in srgb, var(--prism-on-surface) 18%, transparent);
+
+  --text-primary: var(--prism-on-surface);
+  --text-secondary: var(--prism-on-surface-variant);
+  --text-muted: var(--prism-on-surface-muted);
+  --text-faint: color-mix(in srgb, var(--prism-on-surface-muted) 72%, var(--prism-surface));
+
+  --accent: var(--prism-primary);
+  --accent-on: var(--prism-on-primary);
+  --accent-btn-from: var(--prism-primary);
+  --accent-btn-to: var(--prism-primary);
+  --accent-btn-text: var(--prism-on-primary);
+  --accent-soft: var(--prism-primary-container);
+  --accent-soft-end: var(--prism-primary-container);
+  --accent-text: var(--prism-on-primary-container);
+  --accent-border: rgba(var(--prism-primary-rgb), 0.28);
+  --accent-shadow: rgba(var(--prism-primary-rgb), 0.30);
+  --fab-shadow: rgba(var(--prism-primary-rgb), 0.36);
+  --series-muted: var(--prism-series-muted);
+  --accent-secondary: var(--prism-series-muted);
+
+  --ok-bg: var(--prism-success-container);
+  --ok-border: rgba(var(--prism-success-rgb), 0.28);
+  --ok-text: var(--prism-on-success-container);
+  --ok-icon: var(--prism-success);
+
+  --warn-bg: var(--prism-warning-container);
+  --warn-border: rgba(var(--prism-warning-rgb), 0.28);
+  --warn-text: var(--prism-on-warning-container);
+  --warn-icon: var(--prism-warning);
+
+  --err-bg: var(--prism-error-container);
+  --err-border: rgba(var(--prism-error-rgb), 0.28);
+  --err-text: var(--prism-on-error-container);
+  --err-icon: var(--prism-error);
+
+  --info-bg: var(--prism-info-container);
+  --info-border: rgba(var(--prism-info-rgb), 0.28);
+  --info-text: var(--prism-on-info-container);
+  --info-icon: var(--prism-info);
+
+  --shadow-card: var(--prism-card-shadow);
+  --shadow-popover:
+    0 4px 16px rgba(15, 23, 42, 0.14),
+    0 24px 54px -10px rgba(15, 23, 42, 0.28);
+  --scrollbar-thumb: color-mix(in srgb, var(--prism-on-surface-muted) 34%, transparent);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--prism-on-surface-muted) 56%, transparent);
+}
+
+html[data-mode="dark"] {
+  --shadow-popover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.50),
+    0 24px 56px -10px rgba(0, 0, 0, 0.72);
+}
+
+@layer base {
+  html {
+    accent-color: var(--prism-primary);
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--prism-surface);
+    color: var(--prism-on-surface);
+    font-family: var(--prism-font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 180ms var(--ease-chrono),
+      color 180ms var(--ease-chrono);
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--prism-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(button, a, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--prism-primary);
+    outline-offset: 2px;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

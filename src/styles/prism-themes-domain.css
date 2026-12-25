@@ -1,0 +1,414 @@
+/* Card 07 · Birch Paper (白桦原纸) · LIGHT UI · Twin: alpine-dusk (Score 85) */
+[data-theme="birch-paper"] {
+  --bg: #FAF8F2;
+  --surface: #EFEADC;
+  --accent: #7A5D0F;
+  --text: #23211B;
+
+  color-scheme: light;
+  --prism-surface: #F0EBDF;
+  --prism-surface-card: #FAF8F2;
+  --prism-surface-block: #EFEADC;
+  --prism-surface-inset: #E4DECE;
+  --prism-primary: #7A5D0F;
+  --prism-primary-rgb: 122, 93, 15;
+  --prism-on-primary: #FFFFFF;
+  --prism-primary-container: #EDE2CB;
+  --prism-on-primary-container: #4D3800;
+  --prism-series-muted: #AA966C;
+  --prism-on-surface: #23211B;
+  --prism-on-surface-variant: #504E48;
+  --prism-on-surface-muted: #615F5A;
+  --prism-outline-variant: rgba(35, 33, 27, 0.085);
+  --prism-info: #0284C7;
+  --prism-info-rgb: 2, 132, 199;
+  --prism-on-info: #FFFFFF;
+  --prism-info-container: #E6F2FA;
+  --prism-on-info-container: #075985;
+  --prism-success: #0D9488;
+  --prism-success-rgb: 13, 148, 136;
+  --prism-on-success: #111827;
+  --prism-success-container: #E6F7F3;
+  --prism-on-success-container: #0B6E66;
+  --prism-warning: #D97706;
+  --prism-warning-rgb: 217, 119, 6;
+  --prism-on-warning: #1F1606;
+  --prism-warning-container: #FFEDD5;
+  --prism-on-warning-container: #9A3412;
+  --prism-error: #E11D48;
+  --prism-error-rgb: 225, 29, 72;
+  --prism-on-error: #FFFFFF;
+  --prism-error-container: #FFE4E6;
+  --prism-on-error-container: #9F1239;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #EAE5D9;
+  --prism-skeleton-highlight: #FBFAF6;
+  --prism-card-shadow: 0 0.5px 1px rgba(35, 33, 27, 0.04), 0 2px 6px rgba(35, 33, 27, 0.04), 0 12px 32px -6px rgba(35, 33, 27, 0.08);
+  --prism-table-fade: linear-gradient(to bottom, rgba(250, 248, 242, 0), rgba(250, 248, 242, 0.92));
+}
+
+/* Card 12 · Alpine Dusk (高山暮色) · DARK UI · Twin: birch-paper (Score 82) */
+[data-theme="alpine-dusk"] {
+  --bg: #12151C;
+  --surface: #1C212C;
+  --accent: #E8B15C;
+  --text: #E9EBF0;
+
+  color-scheme: dark;
+  --prism-surface: #12151C;
+  --prism-surface-card: #1C212C;
+  --prism-surface-block: #262B38;
+  --prism-surface-inset: #313744;
+  --prism-primary: #E8B15C;
+  --prism-primary-rgb: 232, 177, 92;
+  --prism-on-primary: #12151C;
+  --prism-primary-container: #402D10;
+  --prism-on-primary-container: #F7E3C7;
+  --prism-series-muted: #A27D45;
+  --prism-on-surface: #E9EBF0;
+  --prism-on-surface-variant: #B7BCC7;
+  --prism-on-surface-muted: #9DA3B0;
+  --prism-outline-variant: rgba(233, 235, 240, 0.085);
+  --prism-info: #38BDF8;
+  --prism-info-rgb: 56, 189, 248;
+  --prism-on-info: #082030;
+  --prism-info-container: #132D3C;
+  --prism-on-info-container: #BAE6FD;
+  --prism-success: #34D399;
+  --prism-success-rgb: 52, 211, 153;
+  --prism-on-success: #06261B;
+  --prism-success-container: #122E28;
+  --prism-on-success-container: #6EE7B7;
+  --prism-warning: #FB923C;
+  --prism-warning-rgb: 251, 146, 60;
+  --prism-on-warning: #231003;
+  --prism-warning-container: #3B200E;
+  --prism-on-warning-container: #FED7AA;
+  --prism-error: #FB7185;
+  --prism-error-rgb: 251, 113, 133;
+  --prism-on-error: #280710;
+  --prism-error-container: #3B1722;
+  --prism-on-error-container: #FECDD3;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #262B38;
+  --prism-skeleton-highlight: #353B49;
+  --prism-card-shadow: inset 0 1px 0 rgba(233, 235, 240, 0.055), 0 1px 2px rgba(0, 0, 0, 0.48), 0 14px 32px -8px rgba(0, 0, 0, 0.58);
+  --prism-table-fade: linear-gradient(to bottom, rgba(28, 33, 44, 0), rgba(28, 33, 44, 0.94));
+}
+
+/* Card 05 · Sahara Dune (撒哈拉沙丘) · LIGHT UI · Twin: volcanic-basalt (Score 81) */
+[data-theme="sahara-dune"] {
+  --bg: #FBF5EC;
+  --surface: #F2E6D3;
+  --accent: #A34A18;
+  --text: #2E2118;
+
+  color-scheme: light;
+  --prism-surface: #F1E8DB;
+  --prism-surface-card: #FBF5EC;
+  --prism-surface-block: #F2E6D3;
+  --prism-surface-inset: #E6DAC6;
+  --prism-primary: #A34A18;
+  --prism-primary-rgb: 163, 74, 24;
+  --prism-on-primary: #FFFFFF;
+  --prism-primary-container: #F9DCCF;
+  --prism-on-primary-container: #622805;
+  --prism-series-muted: #BD8B74;
+  --prism-on-surface: #2E2118;
+  --prism-on-surface-variant: #584C43;
+  --prism-on-surface-muted: #675D55;
+  --prism-outline-variant: rgba(46, 33, 24, 0.085);
+  --prism-info: #0284C7;
+  --prism-info-rgb: 2, 132, 199;
+  --prism-on-info: #FFFFFF;
+  --prism-info-container: #E6F2FA;
+  --prism-on-info-container: #075985;
+  --prism-success: #0D9488;
+  --prism-success-rgb: 13, 148, 136;
+  --prism-on-success: #111827;
+  --prism-success-container: #E6F7F3;
+  --prism-on-success-container: #0B6E66;
+  --prism-warning: #CA8A04;
+  --prism-warning-rgb: 202, 138, 4;
+  --prism-on-warning: #1F1606;
+  --prism-warning-container: #FEF9C3;
+  --prism-on-warning-container: #713F12;
+  --prism-error: #E11D48;
+  --prism-error-rgb: 225, 29, 72;
+  --prism-on-error: #FFFFFF;
+  --prism-error-container: #FFE4E6;
+  --prism-on-error-container: #9F1239;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #ECE1D0;
+  --prism-skeleton-highlight: #FBF7F1;
+  --prism-card-shadow: 0 0.5px 1px rgba(46, 33, 24, 0.04), 0 2px 6px rgba(46, 33, 24, 0.04), 0 12px 32px -6px rgba(46, 33, 24, 0.08);
+  --prism-table-fade: linear-gradient(to bottom, rgba(251, 245, 236, 0), rgba(251, 245, 236, 0.92));
+}
+
+/* Card 04 · Volcanic Basalt (火山玄武岩) · DARK UI · Twin: sahara-dune (Score 84) */
+[data-theme="volcanic-basalt"] {
+  --bg: #15171A;
+  --surface: #1F2328;
+  --accent: #F0915A;
+  --text: #E8EAED;
+
+  color-scheme: dark;
+  --prism-surface: #15171A;
+  --prism-surface-card: #1F2328;
+  --prism-surface-block: #2A2E33;
+  --prism-surface-inset: #35393E;
+  --prism-primary: #F0915A;
+  --prism-primary-rgb: 240, 145, 90;
+  --prism-on-primary: #1E0E06;
+  --prism-primary-container: #4C260E;
+  --prism-on-primary-container: #FBD7C4;
+  --prism-series-muted: #986345;
+  --prism-on-surface: #E8EAED;
+  --prism-on-surface-variant: #B8BBBE;
+  --prism-on-surface-muted: #94979A;
+  --prism-outline-variant: rgba(232, 234, 237, 0.085);
+  --prism-info: #38BDF8;
+  --prism-info-rgb: 56, 189, 248;
+  --prism-on-info: #082030;
+  --prism-info-container: #162B3D;
+  --prism-on-info-container: #BAE6FD;
+  --prism-success: #34D399;
+  --prism-success-rgb: 52, 211, 153;
+  --prism-on-success: #06281E;
+  --prism-success-container: #122E28;
+  --prism-on-success-container: #6EE7B7;
+  --prism-warning: #FACC15;
+  --prism-warning-rgb: 250, 204, 21;
+  --prism-on-warning: #231B04;
+  --prism-warning-container: #362C0E;
+  --prism-on-warning-container: #FEF08A;
+  --prism-error: #FB7185;
+  --prism-error-rgb: 251, 113, 133;
+  --prism-on-error: #2C0912;
+  --prism-error-container: #3D1622;
+  --prism-on-error-container: #FECDD3;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #2A2E33;
+  --prism-skeleton-highlight: #393D42;
+  --prism-card-shadow: inset 0 1px 0 rgba(232, 234, 237, 0.055), 0 1px 2px rgba(0, 0, 0, 0.46), 0 14px 32px -8px rgba(0, 0, 0, 0.56);
+  --prism-table-fade: linear-gradient(to bottom, rgba(31, 35, 40, 0), rgba(31, 35, 40, 0.94));
+}
+
+/* Card 03 · Monsoon Moss (季风青苔) · LIGHT UI · Twin: midnight-pine (Score 82) */
+[data-theme="monsoon-moss"] {
+  --bg: #F3F6EE;
+  --surface: #E4EBDA;
+  --accent: #386C2E;
+  --text: #1C2B1A;
+
+  color-scheme: light;
+  --prism-surface: #E5EBDC;
+  --prism-surface-card: #F3F6EE;
+  --prism-surface-block: #E4EBDA;
+  --prism-surface-inset: #D7DFCC;
+  --prism-primary: #386C2E;
+  --prism-primary-rgb: 56, 108, 46;
+  --prism-on-primary: #FFFFFF;
+  --prism-primary-container: #D7E9D3;
+  --prism-on-primary-container: #1B4712;
+  --prism-series-muted: #81A37B;
+  --prism-on-surface: #1C2B1A;
+  --prism-on-surface-variant: #475246;
+  --prism-on-surface-muted: #596258;
+  --prism-outline-variant: rgba(28, 43, 26, 0.085);
+  --prism-info: #0284C7;
+  --prism-info-rgb: 2, 132, 199;
+  --prism-on-info: #FFFFFF;
+  --prism-info-container: #E6F2FA;
+  --prism-on-info-container: #075985;
+  --prism-success: #0F766E;
+  --prism-success-rgb: 15, 118, 110;
+  --prism-on-success: #FFFFFF;
+  --prism-success-container: #CCFBF1;
+  --prism-on-success-container: #115E59;
+  --prism-warning: #D97706;
+  --prism-warning-rgb: 217, 119, 6;
+  --prism-on-warning: #1F1606;
+  --prism-warning-container: #FEF3C7;
+  --prism-on-warning-container: #9A4306;
+  --prism-error: #E11D48;
+  --prism-error-rgb: 225, 29, 72;
+  --prism-on-error: #FFFFFF;
+  --prism-error-container: #FFE4E6;
+  --prism-on-error-container: #9F1239;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #DFE6D6;
+  --prism-skeleton-highlight: #F5F8F2;
+  --prism-card-shadow: 0 0.5px 1px rgba(28, 43, 26, 0.04), 0 2px 6px rgba(28, 43, 26, 0.04), 0 12px 32px -6px rgba(28, 43, 26, 0.08);
+  --prism-table-fade: linear-gradient(to bottom, rgba(243, 246, 238, 0), rgba(243, 246, 238, 0.92));
+}
+
+/* Card 02 · Midnight Pine (午夜松林) · DARK UI · Twin: monsoon-moss (Score 81) */
+[data-theme="midnight-pine"] {
+  --bg: #0E1714;
+  --surface: #172420;
+  --accent: #5FC79A;
+  --text: #E3EEE8;
+
+  color-scheme: dark;
+  --prism-surface: #0E1714;
+  --prism-surface-card: #172420;
+  --prism-surface-block: #202F2A;
+  --prism-surface-inset: #2B3B36;
+  --prism-primary: #5FC79A;
+  --prism-primary-rgb: 95, 199, 154;
+  --prism-on-primary: #0E1714;
+  --prism-primary-container: #12382B;
+  --prism-on-primary-container: #CBF2E1;
+  --prism-series-muted: #438A6B;
+  --prism-on-surface: #E3EEE8;
+  --prism-on-surface-variant: #B2C0B9;
+  --prism-on-surface-muted: #95A59D;
+  --prism-outline-variant: rgba(227, 238, 232, 0.085);
+  --prism-info: #38BDF8;
+  --prism-info-rgb: 56, 189, 248;
+  --prism-on-info: #082030;
+  --prism-info-container: #132D3C;
+  --prism-on-info-container: #BAE6FD;
+  --prism-success: #A3E635;
+  --prism-success-rgb: 163, 230, 53;
+  --prism-on-success: #142603;
+  --prism-success-container: #223410;
+  --prism-on-success-container: #D9F99D;
+  --prism-warning: #FBBF24;
+  --prism-warning-rgb: 251, 191, 36;
+  --prism-on-warning: #241803;
+  --prism-warning-container: #362812;
+  --prism-on-warning-container: #FDE68A;
+  --prism-error: #FB7185;
+  --prism-error-rgb: 251, 113, 133;
+  --prism-on-error: #280710;
+  --prism-error-container: #3B1722;
+  --prism-on-error-container: #FECDD3;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #202F2A;
+  --prism-skeleton-highlight: #30413B;
+  --prism-card-shadow: inset 0 1px 0 rgba(227, 238, 232, 0.055), 0 1px 2px rgba(0, 0, 0, 0.48), 0 14px 32px -8px rgba(0, 0, 0, 0.58);
+  --prism-table-fade: linear-gradient(to bottom, rgba(23, 36, 32, 0), rgba(23, 36, 32, 0.94));
+}
+
+/* Card 10 · Fern Hollow (蕨谷幽林) · DARK UI · Twin: monsoon-moss (Score 80) */
+[data-theme="fern-hollow"] {
+  --bg: #10160F;
+  --surface: #1A2317;
+  --accent: #A9D15E;
+  --text: #E6EDDF;
+
+  color-scheme: dark;
+  --prism-surface: #10160F;
+  --prism-surface-card: #1A2317;
+  --prism-surface-block: #242E20;
+  --prism-surface-inset: #2E392B;
+  --prism-primary: #A9D15E;
+  --prism-primary-rgb: 169, 209, 94;
+  --prism-on-primary: #10160F;
+  --prism-primary-container: #28350E;
+  --prism-on-primary-container: #DDEDC6;
+  --prism-series-muted: #799448;
+  --prism-on-surface: #E6EDDF;
+  --prism-on-surface-variant: #B5C0B1;
+  --prism-on-surface-muted: #9BA797;
+  --prism-outline-variant: rgba(230, 237, 223, 0.085);
+  --prism-info: #38BDF8;
+  --prism-info-rgb: 56, 189, 248;
+  --prism-on-info: #082030;
+  --prism-info-container: #132D3C;
+  --prism-on-info-container: #BAE6FD;
+  --prism-success: #2DD4BF;
+  --prism-success-rgb: 45, 212, 191;
+  --prism-on-success: #06241F;
+  --prism-success-container: #11322D;
+  --prism-on-success-container: #99F6E4;
+  --prism-warning: #FBBF24;
+  --prism-warning-rgb: 251, 191, 36;
+  --prism-on-warning: #241803;
+  --prism-warning-container: #362812;
+  --prism-on-warning-container: #FDE68A;
+  --prism-error: #FB7185;
+  --prism-error-rgb: 251, 113, 133;
+  --prism-on-error: #280710;
+  --prism-error-container: #3B1722;
+  --prism-on-error-container: #FECDD3;
+  --prism-danger: var(--prism-error);
+  --prism-danger-rgb: var(--prism-error-rgb);
+  --prism-on-danger: var(--prism-on-error);
+  --prism-danger-container: var(--prism-error-container);
+  --prism-on-danger-container: var(--prism-on-error-container);
+  --prism-skeleton-base: #242E20;
+  --prism-skeleton-highlight: #333E2F;
+  --prism-card-shadow: inset 0 1px 0 rgba(230, 237, 223, 0.055), 0 1px 2px rgba(0, 0, 0, 0.48), 0 14px 32px -8px rgba(0, 0, 0, 0.58);
+  --prism-table-fade: linear-gradient(to bottom, rgba(26, 35, 23, 0), rgba(26, 35, 23, 0.94));
+}
+
+/* Explicit Subtree Theme Isolation across all 14 Production Themes (Modern Web Guidance component-specific-light-dark-theme) */
+[data-theme="light"],
+[data-theme="glacier-slate"],
+[data-theme="lavender-meadow"],
+[data-theme="birch-paper"],
+[data-theme="sahara-dune"],
+[data-theme="monsoon-moss"] {
+  color-scheme: light;
+  color: var(--prism-on-surface);
+  accent-color: var(--prism-primary);
+}
+
+[data-theme="amber-dark"],
+[data-theme="graphite-dark"],
+[data-theme="deep-tide"],
+[data-theme="aurora-night"],
+[data-theme="alpine-dusk"],
+[data-theme="volcanic-basalt"],
+[data-theme="midnight-pine"],
+[data-theme="fern-hollow"] {
+  color-scheme: dark;
+  color: var(--prism-on-surface);
+  accent-color: var(--prism-primary);
+}
+
+:where(
+  [data-theme="light"],
+  [data-theme="amber-dark"],
+  [data-theme="graphite-dark"],
+  [data-theme="glacier-slate"],
+  [data-theme="deep-tide"],
+  [data-theme="lavender-meadow"],
+  [data-theme="aurora-night"],
+  [data-theme="birch-paper"],
+  [data-theme="alpine-dusk"],
+  [data-theme="sahara-dune"],
+  [data-theme="volcanic-basalt"],
+  [data-theme="monsoon-moss"],
+  [data-theme="midnight-pine"],
+  [data-theme="fern-hollow"]
+) {
+  background-color: var(--prism-surface);
+}
