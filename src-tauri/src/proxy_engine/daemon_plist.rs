@@ -1,4 +1,4 @@
-use super::{DAEMON_LABEL, ROOT_CONCORD_DIR, ROOT_PLIST_PATH, ROOT_PULSEDECK_DIR};
+use super::{DAEMON_LABEL, ROOT_APP_SUPPORT_DIR, ROOT_CONCORD_DIR, ROOT_PLIST_PATH};
 use crate::proxy_engine::nethelper::build_nethelper_deploy_clause;
 use std::path::Path;
 
@@ -117,7 +117,7 @@ pub(super) fn build_full_daemon_stack_script(
     staged_plist: &Path,
     nethelper_bundle: Option<(&Path, &Path, &Path)>,
 ) -> Result<String, String> {
-    let q_rparent = posix_single_quote(ROOT_PULSEDECK_DIR)?;
+    let q_rparent = posix_single_quote(ROOT_APP_SUPPORT_DIR)?;
     let q_root = posix_single_quote(ROOT_CONCORD_DIR)?;
     let q_rwork = posix_single_quote(&format!("{}/workdir", ROOT_CONCORD_DIR))?;
     let q_rbin = posix_single_quote(&format!("{}/concord", ROOT_CONCORD_DIR))?;

@@ -35,7 +35,7 @@ use std::thread;
 use std::time::Duration;
 
 pub const DAEMON_LABEL: &str = "org.secobse.zhihui-matrix.concord";
-pub const ROOT_PULSEDECK_DIR: &str = "/Library/Application Support/ZhihuiMatrix";
+pub const ROOT_APP_SUPPORT_DIR: &str = "/Library/Application Support/ZhihuiMatrix";
 pub const ROOT_CONCORD_DIR: &str = "/Library/Application Support/ZhihuiMatrix/concord";
 pub const ROOT_PLIST_PATH: &str =
     "/Library/LaunchDaemons/org.secobse.zhihui-matrix.concord.plist";

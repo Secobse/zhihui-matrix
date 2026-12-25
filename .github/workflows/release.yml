@@ -100,6 +100,7 @@ jobs:
         env:
           APP_VERSION: ${{ needs.precheck.outputs.version }}
         run: |
+          export RUSTFLAGS="--remap-path-prefix=${HOME}=/build/home --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/build/cargo --remap-path-prefix=${RUSTUP_HOME:-$HOME/.rustup}=/build/rustup --remap-path-prefix=${GITHUB_WORKSPACE}=/build/src ${RUSTFLAGS:-}"
           pnpm tauri build --target ${{ matrix.target }} --bundles app --config "{\"version\":\"${APP_VERSION}\"}"
           cargo build --release --manifest-path src-tauri/Cargo.toml --target ${{ matrix.target }} --bin zhihui-matrix-cli
 

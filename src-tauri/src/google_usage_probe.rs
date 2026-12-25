@@ -1,5 +1,6 @@
 use crate::app_paths::app_data_dir;
 use crate::model_pricing;
+use crate::security::{set_restrictive_dir_perms, set_restrictive_file_perms};
 use chrono::{DateTime, Local, TimeZone, Utc};
 use rusqlite::{params, Connection};
 use sha2::{Digest, Sha256};
@@ -22,6 +23,7 @@ pub fn usage_db_path() -> PathBuf {
 pub fn open_db_at(db_path: &Path) -> Result<Connection, String> {
     if let Some(parent) = db_path.parent() {
         let _ = fs::create_dir_all(parent);
+        set_restrictive_dir_perms(parent);
     }
     let conn =
         Connection::open(db_path).map_err(|e| format!("打开本地算力数据库失败: {}", e))?;
@@ -62,6 +64,13 @@ pub fn open_db_at(db_path: &Path) -> Result<Connection, String> {
         ",
     )
     .map_err(|e| format!("初始化本地算力数据库表结构失败: {}", e))?;
+    set_restrictive_file_perms(db_path);
+    for suffix in ["-wal", "-shm"] {
+        let sidecar = PathBuf::from(format!("{}{}", db_path.to_string_lossy(), suffix));
+        if sidecar.exists() {
+            set_restrictive_file_perms(&sidecar);
+        }
+    }
     Ok(conn)
 }
 
@@ -379,6 +388,12 @@ mod tests {
         .unwrap();
 
         let mut conn = open_db_at(&tmp.join("usage.db")).unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = fs::metadata(tmp.join("usage.db")).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o600);
+        }
         let (upserted, total, changed) = scan_into_db(&mut conn, &tmp).unwrap();
         assert_eq!((upserted, total, changed), (1, 1, 1));
 

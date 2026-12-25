@@ -3,7 +3,6 @@ pub mod app_paths;
 pub mod bridge_commands;
 pub mod clash_verge;
 pub mod concord_ws;
-pub mod export_file;
 pub mod google_usage_probe;
 pub mod loopback_http;
 pub mod menubar_speed;
@@ -188,7 +187,6 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
-            export_file::save_export_file,
             bridge_commands::get_system_snapshot,
             bridge_commands::apply_bridge_config,
             bridge_commands::reload_clash_core,

@@ -376,7 +376,7 @@ mod tests {
                 event_key, agent, provider, model, project, date, timestamp,
                 request_count, input_tokens, output_tokens, cache_read_tokens,
                 cache_write_tokens, reasoning_tokens, total_tokens, cost_usd, cost_known, source_file
-             ) VALUES ('u_5x_1', 'antigravity', 'Anthropic', 'claude-opus-5-5-medium', 'pulsedeck',
+             ) VALUES ('u_5x_1', 'antigravity', 'Anthropic', 'claude-opus-5-5-medium', 'zhihui-matrix',
                        '2026-12-25', '2026-12-25T05:00:00Z', 18, 10000000, 0, 0, 0, 0, 10000000, 68.75, 1, 'local')",
             [],
         )

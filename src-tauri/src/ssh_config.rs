@@ -18,8 +18,8 @@ static RE_GITHUB_GREETING: LazyLock<Regex> = LazyLock::new(|| {
         .expect("valid greeting regex")
 });
 
-const BLOCK_START: &str = "# >>> VergeBridge GitHub SSH 443 >>>";
-const BLOCK_END: &str = "# <<< VergeBridge GitHub SSH 443 <<<";
+const BLOCK_START: &str = "# >>> ZhihuiMatrix GitHub SSH 443 >>>";
+const BLOCK_END: &str = "# <<< ZhihuiMatrix GitHub SSH 443 <<<";
 
 pub fn managed_github_ssh_block() -> String {
     format!(
@@ -33,7 +33,7 @@ fn default_ssh_config_path() -> Result<PathBuf, String> {
 }
 
 fn ssh_backups_dir() -> Result<PathBuf, String> {
-    let base = dirs::home_dir().ok_or("无法获取用户主目录")?.join(".verge-bridge");
+    let base = crate::app_paths::app_data_dir();
     let dir = base.join("ssh-backups");
     fs::create_dir_all(&dir).map_err(|e| format!("创建 SSH 备份目录失败: {}", e))?;
     set_restrictive_dir_perms(&base);

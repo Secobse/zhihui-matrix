@@ -48,7 +48,7 @@ fn insert_google_usage_event(
             event_key, agent, provider, model, project, date, timestamp,
             request_count, input_tokens, output_tokens, cache_read_tokens,
             cache_write_tokens, reasoning_tokens, total_tokens, cost_usd, cost_known, source_file
-         ) VALUES (?1, 'antigravity', 'Google', 'gemini-2.5-pro', 'pulsedeck', ?2, ?3,
+         ) VALUES (?1, 'antigravity', 'Google', 'gemini-2.5-pro', 'zhihui-matrix', ?2, ?3,
                    ?4, ?5, 0, 0, 0, 0, ?5, ?6, 1, 'local')",
         params![key, date, ts, reqs, tokens, cost],
     )

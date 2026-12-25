@@ -15,6 +15,10 @@ echo "=== 智绘矩阵 (${TAG_NAME}) 本地双架构打包与发布流水线 ===
 rm -rf "${OUT_DIR}"
 mkdir -p "${OUT_DIR}"
 
+# Strip host machine username / absolute paths from compiled Mach-O panic tables
+export RUSTFLAGS="--remap-path-prefix=${HOME}=/build/home --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/build/cargo --remap-path-prefix=${RUSTUP_HOME:-$HOME/.rustup}=/build/rustup --remap-path-prefix=${ROOT_DIR}=/build/src ${RUSTFLAGS:-}"
+HOST_USER="$(id -un)"
+
 pnpm build
 
 build_arch() {
@@ -28,6 +32,11 @@ build_arch() {
   local app_dir="src-tauri/target/${target}/release/bundle/macos"
   local app_path="${app_dir}/智绘矩阵.app"
   local cli_bin="src-tauri/target/${target}/release/zhihui-matrix-cli"
+
+  if strings "${app_path}/Contents/MacOS/zhihui-matrix" "${cli_bin}" | grep -F -q "/Users/${HOST_USER}"; then
+    echo "[SECURITY ABORT] 编译产物仍包含本机用户名路径 /Users/${HOST_USER}，已阻断打包！" >&2
+    exit 1
+  fi
 
   cp "${cli_bin}" "${app_path}/Contents/MacOS/zhihui-matrix-cli"
   chmod +x "${app_path}/Contents/MacOS/zhihui-matrix-cli"
