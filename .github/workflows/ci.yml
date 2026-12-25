@@ -6,23 +6,55 @@ on:
   pull_request:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  frontend:
-    name: Frontend Typecheck, Tests & Build
+  verify:
+    name: Full-Stack Lint, Tests & Production Build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_INCREMENTAL: "0"
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Tauri Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "src-tauri -> target"
+          cache-on-failure: "true"
+
       - name: Enforce 500-line file cap & zero-spinner governance
         run: |
           python3 -c '
@@ -33,32 +65,30 @@ jobs:
               for p in root.rglob(ext):
                   if any(k in p.parts for k in ("node_modules", "target", "dist")):
                       continue
-                  lines = len(p.read_text().splitlines())
+                  text = p.read_text()
+                  lines = len(text.splitlines())
                   if lines > 500:
-                      bad.append((lines, str(p)))
+                      bad.append(f"File exceeds 500 lines ({lines}): {p}")
+                  if p.suffix in (".tsx", ".css") and "animate-spin" in text:
+                      bad.append(f"Forbidden spinner class animate-spin found in: {p}")
           if bad:
-              for n, f in bad:
-                  print(f"File exceeds 500 lines ({n}): {f}", file=sys.stderr)
+              for msg in bad:
+                  print(msg, file=sys.stderr)
               sys.exit(1)
-          print("All source files strictly <= 500 lines.")
+          print("Governance check passed: all files <= 500 lines & zero spinners.")
           '
-      - name: Run Vitest unit tests
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run frontend Vitest unit tests
         run: pnpm test
-      - name: Build production frontend
+
+      - name: Type-check and build production frontend
         run: pnpm build
 
-  rust-macos:
-    name: Rust Clippy & Unit Tests (macOS)
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: src-tauri
-      - name: Run Clippy (-D warnings)
+      - name: Run Rust Clippy (-D warnings)
         run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+
       - name: Run Rust unit tests
         run: cargo test --manifest-path src-tauri/Cargo.toml

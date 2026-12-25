@@ -1,51 +1,159 @@
-name: Release
+name: Release macOS
 
 on:
   push:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "需要构建发布的 Git Tag（例如 v0.1.0）"
+        required: true
+        type: string
+      force_rebuild:
+        description: "若该 Tag 已存在本地上传的 Release 资产，是否强制重新云端打包覆盖"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
-  release-macos:
-    name: Build macOS (${{ matrix.target }})
-    runs-on: ${{ matrix.runner }}
+  precheck:
+    name: Check Release State
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.check.outputs.should_build }}
+      tag: ${{ steps.check.outputs.tag }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - name: Resolve tag and check existing assets
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
+        run: |
+          TAG="${INPUT_TAG:-${GITHUB_REF_NAME}}"
+          VER="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+          if [ "$FORCE_REBUILD" != "true" ]; then
+            ASSET_COUNT=$(gh release view "$TAG" --repo "${GITHUB_REPOSITORY}" --json assets --jq '.assets | length' 2>/dev/null || echo "0")
+            if [ "${ASSET_COUNT}" -gt 0 ]; then
+              echo "Release ${TAG} already contains ${ASSET_COUNT} pre-built assets; skipping redundant cloud macOS build."
+              echo "should_build=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "should_build=true" >> "$GITHUB_OUTPUT"
+
+  build-macos:
+    name: Package macOS (${{ matrix.arch }})
+    needs: precheck
+    if: needs.precheck.outputs.should_build == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      CARGO_INCREMENTAL: "0"
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-latest
+          - arch: arm64
             target: aarch64-apple-darwin
-          - runner: macos-13
+          - arch: x64
             target: x86_64-apple-darwin
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.precheck.outputs.tag }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Rust target (${{ matrix.target }})
+        uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
-      - uses: Swatinem/rust-cache@v2
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: "src-tauri -> target"
+          key: ${{ matrix.target }}
+          cache-on-failure: "true"
+
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
-      - name: Build CLI companion binary
-        run: cargo build --release --manifest-path src-tauri/Cargo.toml --target ${{ matrix.target }} --bin zhihui-matrix-cli
-      - name: Build Tauri macOS Application & DMG
-        uses: tauri-apps/tauri-action@v0
+
+      - name: Build & Package .dmg, .app.zip and CLI (${{ matrix.arch }})
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_VERSION: ${{ needs.precheck.outputs.version }}
+        run: |
+          pnpm tauri build --target ${{ matrix.target }} --bundles app --config "{\"version\":\"${APP_VERSION}\"}"
+          cargo build --release --manifest-path src-tauri/Cargo.toml --target ${{ matrix.target }} --bin zhihui-matrix-cli
+
+          rm -rf release-assets dmg-staging
+          mkdir -p release-assets dmg-staging
+          APP_NAME="智绘矩阵.app"
+          APP_PATH="src-tauri/target/${{ matrix.target }}/release/bundle/macos/${APP_NAME}"
+
+          cp "src-tauri/target/${{ matrix.target }}/release/zhihui-matrix-cli" "${APP_PATH}/Contents/MacOS/zhihui-matrix-cli"
+          chmod +x "${APP_PATH}/Contents/MacOS/zhihui-matrix-cli"
+          codesign --force --deep --sign - --identifier org.secobse.zhihui-matrix "${APP_PATH}"
+
+          cp -R "${APP_PATH}" dmg-staging/
+          ln -s /Applications dmg-staging/Applications
+          hdiutil create -volname "智绘矩阵" -srcfolder dmg-staging -ov -format UDZO \
+            "release-assets/ZhihuiMatrix_${APP_VERSION}_macos_${{ matrix.arch }}.dmg"
+
+          tar -czf "release-assets/zhihui-matrix-cli_${APP_VERSION}_macos_${{ matrix.arch }}.tar.gz" \
+            -C "src-tauri/target/${{ matrix.target }}/release" zhihui-matrix-cli
+
+          ditto -c -k --sequesterRsrc --keepParent "${APP_PATH}" \
+            "release-assets/ZhihuiMatrix_${APP_VERSION}_macos_${{ matrix.arch }}.app.zip"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "智绘矩阵 ${{ github.ref_name }}"
-          releaseBody: "请根据您的芯片架构下载对应的安装包（Apple Silicon 选 `aarch64`，Intel 选 `x64`）。"
-          releaseDraft: true
-          prerelease: false
-          args: --target ${{ matrix.target }}
+          name: zhihui-matrix-macos-${{ matrix.arch }}
+          path: release-assets/*
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [precheck, build-macos]
+    if: needs.precheck.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd artifacts
+          sha256sum * > SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.precheck.outputs.tag }}
+          name: "智绘矩阵 ${{ needs.precheck.outputs.tag }}"
+          generate_release_notes: true
+          files: artifacts/*
