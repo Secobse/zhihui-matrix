@@ -66,16 +66,15 @@ echo "=== 本地构建完成，产物清单 (${OUT_DIR}) ==="
 ls -lh "${OUT_DIR}"
 
 if [ "${PUBLISH_GITHUB}" = "true" ]; then
-  echo "=== 推送 Git Tag ${TAG_NAME} 并发布至 GitHub Releases ==="
-  if ! git rev-parse "${TAG_NAME}" >/dev/null 2>&1; then
-    git tag -a "${TAG_NAME}" -m "Release ${TAG_NAME}"
-  fi
+  echo "=== 发布 ${TAG_NAME} 至 GitHub Releases ==="
   git push origin main
+  HEAD_SHA="$(git rev-parse HEAD)"
 
   if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
     gh release upload "${TAG_NAME}" "${OUT_DIR}"/* --clobber
   else
     gh release create "${TAG_NAME}" "${OUT_DIR}"/* \
+      --target "${HEAD_SHA}" \
       --title "智绘矩阵 ${TAG_NAME}" \
       --notes "$(cat <<EOF
 ## 智绘矩阵 (Zhihui Matrix) ${TAG_NAME} 首个开源版本
@@ -93,5 +92,5 @@ if [ "${PUBLISH_GITHUB}" = "true" ]; then
 EOF
 )"
   fi
-  git push origin "${TAG_NAME}"
+  git fetch --tags origin
 fi
